@@ -7,6 +7,7 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarProvider,
@@ -15,8 +16,16 @@ import {
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
-import { SquareUser } from "lucide-react";
+import { Bell, SquareUser } from "lucide-react";
 import Logo from "@/public/logo_rmbg.png";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const figtreeHeading = Figtree({
   subsets: ["latin"],
@@ -60,7 +69,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SidebarHeader />
             <SidebarContent>
               <SidebarGroup>
-                <h1>Theradesk</h1>
+                <div className="flex items-center mb-8">
+                  <Image alt="logo" src={Logo} className="size-12 mx-4" />
+                  <h1 className="font-bold"> TheraDesk</h1>
+                </div>
+              </SidebarGroup>
+
+              <SidebarGroup>
+                <SidebarGroupLabel>Menu</SidebarGroupLabel>
                 <Button variant="outline">
                   <a href="/dashboard">Dashboard</a>
                 </Button>
@@ -71,16 +87,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SidebarFooter />
           </Sidebar>
           <SidebarInset className="flex flex-col w-full">
-            <header className="flex bg-slate-300 py-4 items-center justify-between">
-              <div className="flex items-center w-3/5">
+            <header className="flex py-4 items-center justify-between">
+              <div className="flex items-center">
                 <SidebarTrigger className="mx-2" />
-                <Image alt="logo" src={Logo} className="size-12 mx-4" />
-                <Button variant="link">
-                  <a href="/dashboard/browse/">Browse Professionals</a>
-                </Button>
-                <Input placeholder="Search here" className="ml-12" />
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink render={<a href="/dashboard" />}>
+                        TheraDesk
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator></BreadcrumbSeparator>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink render={<a href="/dashboard" />}>
+                        Dashboard
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
               </div>
-              <SquareUser className="size-12 mr-8" strokeWidth="0.75" />
+              <div className="flex items-center">
+                <p className="mr-4 text-gray-600 text-xs">Your care, all in one place</p>
+                <div className="mx-8">
+                  <Bell />
+                </div>
+                <div className="mr-8">
+                  <Avatar className="size-12">
+                    <AvatarImage/>
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                </div>
+              </div>
             </header>
             {children}
           </SidebarInset>
