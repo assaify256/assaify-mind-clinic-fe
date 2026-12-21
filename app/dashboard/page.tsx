@@ -13,8 +13,9 @@ import Image from "next/image";
 
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, Calendar, Sparkles } from "lucide-react";
 import { Lato } from "next/font/google";
+import { Item, ItemContent } from "@/components/ui/item";
 
 const latofont = Lato({
   weight: "400",
@@ -22,8 +23,29 @@ const latofont = Lato({
 
 export default function Home() {
   return (
-    <main className="flex flex-col bg-slate-100 min-h-full">
-      <div className="grid grid-cols-2 gap-4 p-4">
+    <main className="flex flex-col bg-slate-100 min-h-full p-8">
+      <div className="flex justify-between">
+        <div className="flex flex-col">
+          <p className="text-[#0f766e] uppercase text-xs font-semibold">Tuesday, December 22 2026</p>
+          <p className="text-3xl font-bold my-2">Good Morning, User</p>
+          <p className="text-gray-600 text-xs">Your healthcare journey starts here.</p>
+        </div>
+        <Item variant="outline" className="flex flex-col p-4 justify-center w-fit h-fit bg-white">
+          <ItemContent className="flex flex-row items-center ">
+            <div className="mr-2 p-2 rounded-md bg-[#e8f4f1]">
+              <Sparkles className="text-[#0f766e] size-4" />
+            </div>
+            <div className="flex flex-col">
+              <p className="text-gray-700 text-xs">
+                Small steps, better health.
+              </p>
+              <p className="text-xs">We're glad you're here.</p>
+            </div>
+          </ItemContent>
+        </Item>
+      </div>
+
+      {/* <div className="grid grid-cols-2 gap-4 p-4">
         <Card className=" bg-slate-200 shadow-md">
           <CardContent>
             <p className={"text-4xl mx-4 mt-4 mb-2" + " " + latofont.className}>
@@ -78,7 +100,7 @@ export default function Home() {
           <div className="flex-1 bg-amber-400">A</div>
           <div className="flex-1 bg-amber-400">More</div>
         </div>
-      </div>
+      </div> */}
     </main>
   );
 }
