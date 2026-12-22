@@ -12,10 +12,27 @@ import {
 import Image from "next/image";
 
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Calendar, Sparkles } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
+import {
+  ArrowRight,
+  Calendar,
+  CalendarIcon,
+  Clock,
+  Heart,
+  Sparkles,
+  Stethoscope,
+  Video,
+} from "lucide-react";
 import { Lato } from "next/font/google";
 import { Item, ItemContent } from "@/components/ui/item";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
 
 const latofont = Lato({
   weight: "400",
@@ -24,19 +41,26 @@ const latofont = Lato({
 export default function Home() {
   return (
     <main className="flex flex-col bg-slate-100 min-h-full p-8">
-      <div className="flex justify-between">
+      <div className="flex justify-between mb-6">
         <div className="flex flex-col">
-          <p className="text-[#0f766e] uppercase text-xs font-semibold">Tuesday, December 22 2026</p>
+          <p className="text-[#0f766e] uppercase text-xs font-semibold">
+            Tuesday, December 22 2026
+          </p>
           <p className="text-3xl font-bold my-2">Good Morning, User</p>
-          <p className="text-gray-600 text-xs">Your healthcare journey starts here.</p>
+          <p className="text-gray-600 text-xs">
+            Your healthcare journey starts here.
+          </p>
         </div>
-        <Item variant="outline" className="flex flex-col p-4 justify-center w-fit h-fit bg-white">
+        <Item
+          variant="outline"
+          className="flex flex-col p-4 justify-center w-fit h-fit bg-white"
+        >
           <ItemContent className="flex flex-row items-center ">
             <div className="mr-2 p-2 rounded-md bg-[#e8f4f1]">
               <Sparkles className="text-[#0f766e] size-4" />
             </div>
             <div className="flex flex-col">
-              <p className="text-gray-700 text-xs">
+              <p className="text-gray-600 text-xs">
                 Small steps, better health.
               </p>
               <p className="text-xs">We're glad you're here.</p>
@@ -44,7 +68,93 @@ export default function Home() {
           </ItemContent>
         </Item>
       </div>
-
+      <div className="flex">
+        <div className="flex-2">
+          <Card>
+            <CardHeader className="flex justify-between">
+              <p className="uppercase text-xs text-gray-600">
+                Upcoming Appointment
+              </p>
+              <Badge>Confirmed</Badge>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center mb-4">
+                <Avatar className="size-12 mr-4">
+                  <AvatarFallback>SJ</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                  <p className="font-bold text-lg">dr. Sarah, Sp.KJ</p>
+                  <p className="text-sm text-gray-600">Psychiatrist</p>
+                </div>
+              </div>
+              <Separator />
+              <div className="flex my-4 items-center text-gray-600 text-xs">
+                <div className="flex items-center mr-4">
+                  <CalendarIcon className="size-4 mr-2" />
+                  <p>December 22, 2026</p>
+                </div>
+                <div className="flex items-center mr-4">
+                  <Clock className="size-4 mr-2" />
+                  <p>10:00 - 11:00</p>
+                </div>
+                <div className="flex items-center mr-4">
+                  <Video className="size-4 mr-2" />
+                  <p>Online Meeting (Video Call)</p>
+                </div>
+              </div>
+              <Separator />
+            </CardContent>
+            <CardFooter className="flex justify-between border-none bg-white pt-0">
+              <p className="text-xs text-gray-600">APT-00002</p>
+              <div className="flex items-center text-[#0f766e]">
+                <p className="text-xs">View Details</p>
+                <ArrowRight className="size-3" />
+              </div>
+            </CardFooter>
+          </Card>
+          <div className="flex flex-col mt-6 mb-4">
+            <h2 className="font-bold text-lg">Find the right care</h2>
+            <p className="text-gray-500 text-xs">
+              Choose a specialist to get started
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Item variant="outline" className="bg-white w-1/2 p-4">
+              <ItemContent className="flex flex-row justify-between items-center">
+                <div className="flex">
+                  <div className="bg-[#e8f4f1] p-2 rounded-lg mr-2">
+                    <Stethoscope className="text-[#0f766e]" />
+                  </div>
+                  <div className="flex flex-col text-sm justify-between">
+                    <p>Psychiatrist</p>
+                    <p className="text-gray-500 text-xs">Medication Support</p>
+                  </div>
+                </div>
+                <div>
+                  <ArrowRight className="text-gray-500" />
+                </div>
+              </ItemContent>
+            </Item>
+            <Item variant="outline" className="bg-white w-1/2 p-4">
+              <ItemContent className="flex flex-row justify-between items-center">
+                <div className="flex">
+                  <div className="bg-[#e8f4f1] p-2 rounded-lg mr-2">
+                    <Heart className="text-[#0f766e]" />
+                  </div>
+                  <div className="flex flex-col text-sm justify-between">
+                    <p>Psychologist</p>
+                    <p className="text-gray-500 text-xs">Safe space to feel understood</p>
+                  </div>
+                </div>
+                <div>
+                  <ArrowRight className="text-gray-500" />
+                </div>
+              </ItemContent>
+            </Item>
+          </div>
+        </div>
+        <div className="flex-1"></div>
+      </div>
       {/* <div className="grid grid-cols-2 gap-4 p-4">
         <Card className=" bg-slate-200 shadow-md">
           <CardContent>
