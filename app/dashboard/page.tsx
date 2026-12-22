@@ -24,7 +24,10 @@ import {
   CalendarIcon,
   Clock,
   Heart,
+  LocateIcon,
+  MapPin,
   Sparkles,
+  Star,
   Stethoscope,
   Video,
 } from "lucide-react";
@@ -143,7 +146,9 @@ export default function Home() {
                   </div>
                   <div className="flex flex-col text-sm justify-between">
                     <p>Psychologist</p>
-                    <p className="text-gray-500 text-xs">Safe space to feel understood</p>
+                    <p className="text-gray-500 text-xs">
+                      Safe space to feel understood
+                    </p>
                   </div>
                 </div>
                 <div>
@@ -151,6 +156,100 @@ export default function Home() {
                 </div>
               </ItemContent>
             </Item>
+          </div>
+          <div className="mt-6 mb-4">
+            <p className="text-[#0f766e] uppercase text-xs font-semibold">
+              Handpicked for you
+            </p>
+            <p className="font-bold">Professionals to know</p>
+          </div>
+          <div className="flex gap-2">
+            <Card className="w-1/2 relative">
+              <CardContent className="flex flex-row justify-between">
+                <div className="flex items-center">
+                  <div className="mr-4">
+                    <Avatar>
+                      <AvatarFallback>SJ</AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <div className="flex flex-col">
+                    <div>
+                      <p className="text-sm font-bold">dr. Sarah, Sp.KJ</p>
+                    </div>
+
+                    <p className="text-xs text-gray-500">Psychiatrist</p>
+                    <div className="flex items-center text-xs my-2 text-gray-500 gap-4">
+                      <div className="flex flex-row gap-1">
+                        <MapPin className="size-4" />
+                        <p>Central Jakarta</p>
+                      </div>
+                      <div className="flex flex-row gap-1">
+                        <Clock className="size-4" />
+                        <p>12 years experience</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Badge className="rounded-sm bg-slate-100 text-gray-500 text-xs">
+                        Anxiety
+                      </Badge>
+                      <Badge className="rounded-sm bg-slate-100 text-gray-500 text-xs">
+                        Depression
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div className="self-start flex flex-row items-center text-xs gap-1 right-4 absolute">
+                    <Star className="size-2" fill="#b45309" stroke="#b45309" />
+                    <p>4.9</p>
+                    <p className="text-gray-500">(120)</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="w-1/2 relative">
+              <CardContent className="flex flex-row justify-between">
+                <div className="flex items-center">
+                  <div className="mr-4">
+                    <Avatar>
+                      <AvatarFallback>SJ</AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <div className="flex flex-col">
+                    <div>
+                      <p className="text-sm font-bold">dr. Sarah, Sp.KJ</p>
+                    </div>
+
+                    <p className="text-xs text-gray-500">Psychiatrist</p>
+                    <div className="flex items-center text-xs my-2 text-gray-500 gap-4">
+                      <div className="flex flex-row gap-1">
+                        <MapPin className="size-4" />
+                        <p>Central Jakarta</p>
+                      </div>
+                      <div className="flex flex-row gap-1">
+                        <Clock className="size-4" />
+                        <p>12 years experience</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Badge className="rounded-sm bg-slate-100 text-gray-500 text-xs">
+                        Anxiety
+                      </Badge>
+                      <Badge className="rounded-sm bg-slate-100 text-gray-500 text-xs">
+                        Depression
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div className="self-start flex flex-row items-center text-xs gap-1 right-4 absolute">
+                    <Star className="size-2" fill="#b45309" stroke="#b45309" />
+                    <p>4.9</p>
+                    <p className="text-gray-500">(120)</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
         <div className="flex-1"></div>
