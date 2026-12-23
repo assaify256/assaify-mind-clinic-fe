@@ -8,7 +8,7 @@ interface Props {
 
 export default function CardProfessionals({ title, description }: Props) {
   return (
-    <Item variant="outline" className="bg-white w-1/2 p-4">
+    <Item variant="outline" className="bg-white p-4">
       <ItemContent className="flex flex-row justify-between items-center">
         <div className="flex">
           <div className="bg-[#e8f4f1] p-2 rounded-lg mr-2">

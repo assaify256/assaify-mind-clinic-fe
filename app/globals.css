@@ -128,3 +128,12 @@
     @apply font-sans;
   }
 }
+
+* {
+  box-sizing: border-box;
+}
+
+
+p {
+  text-overflow: ellipsis;
+}

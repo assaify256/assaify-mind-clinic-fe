@@ -48,7 +48,7 @@ const latofont = Lato({
 
 export default function Home() {
   return (
-    <main className="flex flex-col bg-slate-100 min-h-full p-8">
+    <main className="flex flex-col bg-slate-100 min-h-full p-8 max-w-full">
       <div className="flex justify-between mb-6">
         <div className="flex flex-col">
           <p className="text-[#0f766e] uppercase text-xs font-semibold">
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
         <Item
           variant="outline"
-          className="flex flex-col p-4 justify-center w-fit h-fit bg-white"
+          className="hidden md:flex md:flex-col p-4 justify-center w-fit h-fit bg-white"
         >
           <ItemContent className="flex flex-row items-center ">
             <div className="mr-2 p-2 rounded-md bg-[#e8f4f1]">
@@ -77,7 +77,7 @@ export default function Home() {
         </Item>
       </div>
       <div className="flex">
-        <div className="flex-2">
+        <div className="md:flex-1">
           <CardUpcomingAppointment />
           <div className="flex flex-col mt-6 mb-4">
             <h2 className="font-bold text-lg">Find the right care</h2>
@@ -85,7 +85,7 @@ export default function Home() {
               Choose a specialist to get started
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-col md:flex-row">
             <CardProfessionals
               title="Psychiatrist"
               description="Medication support"
@@ -124,7 +124,7 @@ export default function Home() {
             />
           </div>
         </div>
-        <div className="flex-1"></div>
+        <div className="hidden md:flex md:w-60"></div>
       </div>
       {/* <div className="grid grid-cols-2 gap-4 p-4">
         <Card className=" bg-slate-200 shadow-md">

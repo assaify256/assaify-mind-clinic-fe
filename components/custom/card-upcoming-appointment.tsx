@@ -6,8 +6,8 @@ import { Separator } from "../ui/separator";
 
 export default function CardUpcomingAppointment() {
   return (
-    <Card>
-      <CardHeader className="flex justify-between">
+    <Card className="flex flex-col">
+      <CardHeader className="flex flex-row justify-between">
         <p className="uppercase text-xs text-gray-600">Upcoming Appointment</p>
         <Badge>Confirmed</Badge>
       </CardHeader>
@@ -22,7 +22,7 @@ export default function CardUpcomingAppointment() {
           </div>
         </div>
         <Separator />
-        <div className="flex my-4 items-center text-gray-600 text-xs">
+        <div className="flex flex-col md:flex-row my-4 md:items-center text-gray-600 text-xs">
           <div className="flex items-center mr-4">
             <CalendarIcon className="size-4 mr-2" />
             <p>December 22, 2026</p>

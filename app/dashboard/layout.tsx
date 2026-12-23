@@ -63,9 +63,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         figtreeHeading.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col max-w-[100vw] overflow-x-hidden">
         <SidebarProvider>
-          <Sidebar>
+          <Sidebar >
             <SidebarHeader />
             <SidebarContent>
               <SidebarGroup>
@@ -74,7 +74,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <h1 className="font-bold"> TheraDesk</h1>
                 </div>
               </SidebarGroup>
-
               <SidebarGroup>
                 <SidebarGroupLabel>Menu</SidebarGroupLabel>
                 <Button variant="outline">
@@ -107,7 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Breadcrumb>
               </div>
               <div className="flex items-center">
-                <p className="mr-4 text-gray-600 text-xs">Your care, all in one place</p>
+                <p className="mr-4 text-gray-600 text-xs hidden md:flex">Your care, all in one place</p>
                 <div className="mx-8">
                   <Bell />
                 </div>
