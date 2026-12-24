@@ -124,7 +124,7 @@ export default function Home() {
             />
           </div>
         </div>
-        <div className="hidden md:flex md:w-60"></div>
+        <div className="hidden md:flex md:w-80"></div>
       </div>
       {/* <div className="grid grid-cols-2 gap-4 p-4">
         <Card className=" bg-slate-200 shadow-md">

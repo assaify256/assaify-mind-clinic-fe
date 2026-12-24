@@ -13,10 +13,16 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
-import { Bell, SquareUser } from "lucide-react";
+import {
+  Bell,
+  CalendarClock,
+  Home,
+  UserRoundCog,
+  UserRoundSearch,
+} from "lucide-react";
 import Logo from "@/public/logo_rmbg.png";
 import {
   Breadcrumb,
@@ -26,6 +32,9 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Link from "next/link";
+import NavItem from "@/components/custom/nav-item";
+import Navbar from "@/components/custom/navbar";
 
 const figtreeHeading = Figtree({
   subsets: ["latin"],
@@ -65,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col max-w-[100vw] overflow-x-hidden">
         <SidebarProvider>
-          <Sidebar >
+          <Sidebar>
             <SidebarHeader />
             <SidebarContent>
               <SidebarGroup>
@@ -74,14 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <h1 className="font-bold"> TheraDesk</h1>
                 </div>
               </SidebarGroup>
-              <SidebarGroup>
-                <SidebarGroupLabel>Menu</SidebarGroupLabel>
-                <Button variant="outline">
-                  <a href="/dashboard">Dashboard</a>
-                </Button>
-                <Button variant="outline">Medical Records</Button>
-                <Button variant="outline">Appointments</Button>
-              </SidebarGroup>
+              <Navbar/>
             </SidebarContent>
             <SidebarFooter />
           </Sidebar>
@@ -106,13 +108,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Breadcrumb>
               </div>
               <div className="flex items-center">
-                <p className="mr-4 text-gray-600 text-xs hidden md:flex">Your care, all in one place</p>
+                <p className="mr-4 text-gray-600 text-xs hidden md:flex">
+                  Your care, all in one place
+                </p>
                 <div className="mx-8">
                   <Bell />
                 </div>
                 <div className="mr-8">
                   <Avatar className="size-12">
-                    <AvatarImage/>
+                    <AvatarImage />
                     <AvatarFallback>U</AvatarFallback>
                   </Avatar>
                 </div>
