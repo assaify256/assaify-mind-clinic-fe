@@ -17,7 +17,7 @@ export default function Navbar() {
       <NavItem
         Icon={CalendarClock}
         title="Appointments"
-        href="/dashboard/appoint"
+        href="/dashboard/appointments"
       />
       <NavItem
         Icon={UserRoundCog}
