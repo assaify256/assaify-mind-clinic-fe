@@ -11,7 +11,6 @@ interface Props {
 export default function NavItem({ Icon, title, href }: Props) {
   const router = useRouter();
   const path = usePathname();
-  console.log(path);
   return (
     <Button
       className={

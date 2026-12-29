@@ -35,6 +35,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import NavItem from "@/components/custom/nav-item";
 import Navbar from "@/components/custom/navbar";
+import { Separator } from "@/components/ui/separator";
 
 const figtreeHeading = Figtree({
   subsets: ["latin"],
@@ -83,11 +84,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <h1 className="font-bold"> TheraDesk</h1>
                 </div>
               </SidebarGroup>
-              <Navbar/>
+              <Navbar />
             </SidebarContent>
             <SidebarFooter />
           </Sidebar>
-          <SidebarInset className="flex flex-col w-full">
+          <SidebarInset className="flex flex-col w-full min-h-full ">
             <header className="flex py-4 items-center justify-between">
               <div className="flex items-center">
                 <SidebarTrigger className="mx-2" />
@@ -123,6 +124,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </header>
             {children}
+            <Separator />
+            <footer className="flex justify-between bg-slate-100 p-6 text-xs text-gray-400">
+              <p>© 2027 Theradesk by Assaifydeveloper</p>
+              <p>Care that feels closer.</p>
+            </footer>
           </SidebarInset>
         </SidebarProvider>
       </body>

@@ -1,12 +1,17 @@
-import { Clock, MapPin, Star } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Star } from "lucide-react";
 import { Avatar, AvatarFallback } from "../ui/avatar";
-import { Card, CardContent } from "../ui/card";
+import { Card, CardContent, CardFooter } from "../ui/card";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
+import { Suspense } from "react";
+import NextAppointmentDate from "./next-appointment-date";
 
 export enum professionalType {
   psychiatrist = "psychiatrist",
   psychologist = "psychologist",
 }
+
+const time = new Date().toLocaleDateString();
 
 interface Props {
   avatarInitial: string;
@@ -17,6 +22,7 @@ interface Props {
   expertiseList: string[];
   rating: number;
   scoreGiver: number;
+  fee: number;
 }
 
 export default function CardProfessionalProfile({
@@ -28,6 +34,7 @@ export default function CardProfessionalProfile({
   expertiseList,
   rating,
   scoreGiver,
+  fee = 200000,
 }: Props) {
   return (
     <Card className="md:w-1/2 relative">
@@ -55,7 +62,7 @@ export default function CardProfessionalProfile({
               </div>
             </div>
             <div className="flex gap-2">
-              {expertiseList.map((badgeTitle) => (
+              {expertiseList && expertiseList.map((badgeTitle) => (
                 <Badge
                   key={badgeTitle.toString()}
                   className="rounded-sm bg-slate-100 text-gray-500 text-xs"
@@ -69,11 +76,25 @@ export default function CardProfessionalProfile({
         <div>
           <div className="self-start flex flex-row items-center text-xs gap-1 right-4 absolute">
             <Star className="size-2" fill="#b45309" stroke="#b45309" />
-            <p>{rating.toFixed(1)}</p>
+            <p>{new Intl.NumberFormat("id").format(rating)}</p>
             <p className="text-gray-500">({scoreGiver})</p>
           </div>
         </div>
       </CardContent>
+      <CardFooter className="flex justify-between">
+        <div className="font-bold">
+          <p className="text-sm">Rp{new Intl.NumberFormat("id").format(fee)}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Suspense fallback={<p>Loading</p>}>
+            <p className="text-xs">Next: {time}</p>
+          </Suspense>
+          <Button className="text-xs">
+            Book appointment
+            <ArrowRight />
+          </Button>
+        </div>
+      </CardFooter>
     </Card>
   );
 }
