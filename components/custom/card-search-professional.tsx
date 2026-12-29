@@ -28,15 +28,15 @@ export default function CardSearchProfessional({
   expertiseList,
   rating,
   scoreGiver,
-  fee
+  fee,
 }: Props) {
   return (
-    <Card className="flex flex-row justify-between p-4">
-      <div className="flex items-center">
+    <Card className="flex flex-col md:flex-row p-4">
+      <div className="flex items-center flex-1">
         <Avatar className="size-12 mr-4">
           <AvatarFallback>{avatarInitial}</AvatarFallback>
         </Avatar>
-        <div className="flex flex-col">
+        <div className="flex flex-col flex-1 h-full justify-center">
           <div>
             <p className="text-sm font-bold">{professionalName}</p>
           </div>
@@ -63,22 +63,27 @@ export default function CardSearchProfessional({
               ))}
           </div>
         </div>
-      </div>
-      <div className="flex gap-4">
         <div className="self-start flex flex-row items-center text-xs gap-1">
           <Star className="size-2" fill="#b45309" stroke="#b45309" />
           <p>{new Intl.NumberFormat("id").format(rating)}</p>
           <p className="text-gray-500">({scoreGiver})</p>
         </div>
-        <Separator orientation="vertical" className="bg-gray-100"/>
+      </div>
+      <Separator orientation="vertical" className="bg-gray-200 hidden md:flex" />
+      <Separator orientation="horizontal" className="bg-gray-200 md:hidden" />
+      <div className="flex md:flex-col items-center md:items-baseline gap-1 justify-between md:justify-baseline">
         <div className="flex flex-col gap-1.5">
-          <p className="uppercase text-xs text-gray-600">Consultation Fee</p>
-          <p className="font-bold">Rp{new Intl.NumberFormat("id").format(fee)}</p>
+          <p className="uppercase text-xs text-gray-600 hidden md:flex">
+            Consultation Fee
+          </p>
+          <p className="font-bold">
+            Rp{new Intl.NumberFormat("id").format(fee)}
+          </p>
           <p className="text-xs text-gray-600">Next:</p>
-          <Button className="text-xs">
-            Book Appointment <ArrowRight/>
-          </Button>
         </div>
+        <Button className="text-xs">
+          Book Appointment <ArrowRight />
+        </Button>
       </div>
     </Card>
   );

@@ -58,7 +58,7 @@ export default function Page() {
           </ItemContent>
         </Item>
       </div>
-      <div className="flex gap-2 mb-4">
+      <div className="flex flex-col md:flex-row gap-2 mb-4">
         <div className="flex flex-1">
           <InputGroup className="bg-white py-5">
             <div className="mx-2">
