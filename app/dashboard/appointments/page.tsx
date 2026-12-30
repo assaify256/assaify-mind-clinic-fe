@@ -1,5 +1,8 @@
+import CardAppointmentsDatacard from "@/components/custom/card-appointments-datacard";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Item } from "@/components/ui/item";
+import { ArrowRight, Calendar, Check, Clock } from "lucide-react";
 
 export default function Page() {
   return (
@@ -14,7 +17,19 @@ export default function Page() {
             Keep track of your upcoming visits and care history.
           </p>
         </div>
-        <Button className="self-end text-xs p-4 rounded-sm">Book a visit<ArrowRight/></Button>
+        <Button className="self-end text-xs p-4 rounded-sm">
+          Book a visit
+          <ArrowRight />
+        </Button>
+      </div>
+      <div className="flex gap-4">
+        <CardAppointmentsDatacard title="Upcoming" number={0} Icon={Calendar} />
+        <CardAppointmentsDatacard title="Completed" number={0} Icon={Check} />
+        <CardAppointmentsDatacard
+          title="Awaiting Confirmation"
+          number={0}
+          Icon={Clock}
+        />
       </div>
     </main>
   );
