@@ -1,7 +1,22 @@
 import CardAppointmentsDatacard from "@/components/custom/card-appointments-datacard";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox";
 import { Item } from "@/components/ui/item";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ArrowRight, Calendar, Check, Clock } from "lucide-react";
 
 export default function Page() {
@@ -22,7 +37,7 @@ export default function Page() {
           <ArrowRight />
         </Button>
       </div>
-      <div className="flex gap-4">
+      <div className="flex gap-4 mb-6">
         <CardAppointmentsDatacard title="Upcoming" number={0} Icon={Calendar} />
         <CardAppointmentsDatacard title="Completed" number={0} Icon={Check} />
         <CardAppointmentsDatacard
@@ -30,6 +45,30 @@ export default function Page() {
           number={0}
           Icon={Clock}
         />
+      </div>
+      <div className="flex flex-col">
+        <div className="flex flex-row justify-between">
+          <div className="flex flex-col gap-1">
+            <p className="font-bold">Your visits</p>
+            <p className="text-xs text-gray-600">
+              All your care, in one place.
+            </p>
+          </div>
+          <div className="flex w-1/5 self-end">
+            <Select>
+              <SelectTrigger className="w-180 bg-white">
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
+              <SelectContent className="bg-white">
+                <SelectItem value="All">All</SelectItem>
+                <SelectItem value="Confirmed">Confirmed</SelectItem>
+                <SelectItem value="Pending">Pending</SelectItem>
+                <SelectItem value="Completed">Completed</SelectItem>
+                <SelectItem value="Canceled">Canceled</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
       </div>
     </main>
   );
