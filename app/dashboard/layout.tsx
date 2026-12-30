@@ -7,35 +7,16 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarProvider,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Button, buttonVariants } from "@/components/ui/button";
 import Image from "next/image";
-import { Input } from "@/components/ui/input";
-import {
-  Bell,
-  CalendarClock,
-  Home,
-  UserRoundCog,
-  UserRoundSearch,
-} from "lucide-react";
+
 import Logo from "@/public/logo_rmbg.png";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Link from "next/link";
-import NavItem from "@/components/custom/nav-item";
 import Navbar from "@/components/custom/navbar";
 import { Separator } from "@/components/ui/separator";
+import Header from "@/components/custom/header";
 
 const figtreeHeading = Figtree({
   subsets: ["latin"],
@@ -89,40 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SidebarFooter />
           </Sidebar>
           <SidebarInset className="flex flex-col w-full min-h-full ">
-            <header className="flex py-4 items-center justify-between">
-              <div className="flex items-center">
-                <SidebarTrigger className="mx-2" />
-                <Breadcrumb>
-                  <BreadcrumbList>
-                    <BreadcrumbItem>
-                      <BreadcrumbLink render={<a href="/dashboard" />}>
-                        TheraDesk
-                      </BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator></BreadcrumbSeparator>
-                    <BreadcrumbItem>
-                      <BreadcrumbLink render={<a href="/dashboard" />}>
-                        Dashboard
-                      </BreadcrumbLink>
-                    </BreadcrumbItem>
-                  </BreadcrumbList>
-                </Breadcrumb>
-              </div>
-              <div className="flex items-center">
-                <p className="mr-4 text-gray-600 text-xs hidden md:flex">
-                  Your care, all in one place
-                </p>
-                <div className="mx-8">
-                  <Bell />
-                </div>
-                <div className="mr-8">
-                  <Avatar className="size-12">
-                    <AvatarImage />
-                    <AvatarFallback>U</AvatarFallback>
-                  </Avatar>
-                </div>
-              </div>
-            </header>
+            <Header />
             {children}
             <Separator />
             <footer className="flex justify-between bg-slate-100 p-6 text-xs text-gray-400">
