@@ -1,14 +1,28 @@
+"use client";
+
 import { ArrowRight, Stethoscope } from "lucide-react";
 import { Item, ItemContent } from "../ui/item";
+import { useRouter, useSearchParams } from "next/navigation";
 
 interface Props {
   title: string;
   description: string;
+  href: string;
 }
 
-export default function CardProfessionals({ title, description }: Props) {
+export default function CardProfessionals({ title, description, href }: Props) {
+  // const params = new URLSearchParams();
+  const router = useRouter();
+  const handleClick = () => {
+    router.replace(`/dashboard/browse?filter=${title.toLowerCase()}`);
+  };
+
   return (
-    <Item variant="outline" className="bg-white p-4">
+    <Item
+      variant="outline"
+      className="bg-white p-4 cursor-pointer hover:border-[#0f766e]"
+      onClick={handleClick}
+    >
       <ItemContent className="flex flex-row justify-between items-center">
         <div className="flex">
           <div className="bg-[#e8f4f1] p-2 rounded-lg mr-2">

@@ -1,40 +1,30 @@
 "use client";
 
-import { useState } from "react";
 import {
-  Combobox,
-  ComboboxContent,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from "../ui/combobox";
-import { professionalType } from "./card-professionals-profile";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import { useQueryState } from "nuqs";
 
-const items: (professionalType | "all")[] = [
-  "all",
-  professionalType.psychiatrist,
-  professionalType.psychologist,
-];
+const items: string[] = ["all", "psychiatrist", "psychologist"];
 
 export default function ComboboxBrowse() {
+  const [selected, setSelected] = useQueryState("filter", {defaultValue: "all"})
+  
   return (
-    <Combobox items={items}>
-      <ComboboxInput
-        placeholder="All professionals"
-        className="bg-white flex-1"
-      />
-      <ComboboxContent className="p-2">
-        <ComboboxList>
-          {items.map((item) => (
-            <ComboboxItem
-              value={item}
-              key={item}
-            >
-              {item}
-            </ComboboxItem>
-          ))}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+    //@ts-expect-error
+    <Select value={selected} onValueChange={setSelected}>
+      <SelectTrigger className="bg-white flex-1 w-full">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent className="p-2">
+        <SelectItem value="all">All</SelectItem>
+        <SelectItem value="psychiatrist">Psychiatrist</SelectItem>
+        <SelectItem value="psychologist">Psychologist</SelectItem>
+      </SelectContent>
+    </Select>
   );
 }

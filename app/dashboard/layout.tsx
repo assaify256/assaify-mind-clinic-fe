@@ -17,6 +17,7 @@ import Logo from "@/public/logo_rmbg.png";
 import Navbar from "@/components/custom/navbar";
 import { Separator } from "@/components/ui/separator";
 import Header from "@/components/custom/header";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 const figtreeHeading = Figtree({
   subsets: ["latin"],
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Sidebar>
           <SidebarInset className="flex flex-col w-full min-h-full ">
             <Header />
-            {children}
+            <NuqsAdapter>{children}</NuqsAdapter>
             <Separator />
             <footer className="flex justify-between bg-slate-100 p-6 text-xs text-gray-400">
               <p>© 2027 Theradesk by Assaifydeveloper</p>

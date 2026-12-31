@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { Compass, Heart, Search, SlidersHorizontal } from "lucide-react";
+import { Suspense } from "react";
 
 export default function Page() {
   return (
@@ -59,16 +60,18 @@ export default function Page() {
         </Item>
       </div>
       <div className="flex flex-col md:flex-row gap-2 mb-4">
-        <div className="flex flex-1">
-          <InputGroup className="bg-white py-5">
+        <div className="flex w-full gap-2">
+          <InputGroup className="bg-white py-5 flex">
             <div className="mx-2">
               <Search className="text-gray-600 size-4" />
             </div>
-            <Input className="outline-0 border-0 border-transparent outline-transparent focus-visible:ring-0" />
+            <Input className=" outline-0 border-0 border-transparent outline-transparent focus-visible:ring-0" />
           </InputGroup>
-        </div>
-        <div className="flex flex-col">
-          <ComboboxBrowse />
+          <div className="flex flex-col w-1/5">
+            <Suspense fallback={null}>
+              <ComboboxBrowse />
+            </Suspense>
+          </div>
         </div>
       </div>
       <div className="flex flex-col gap-4">

@@ -18,6 +18,7 @@ import CardProfessionals from "@/components/custom/card-professionals";
 import CardProfessionalProfile, {
   professionalType,
 } from "@/components/custom/card-professionals-profile";
+import { Suspense } from "react";
 
 const latofont = Lato({
   weight: "400",
@@ -63,14 +64,18 @@ export default function Home() {
             </p>
           </div>
           <div className="flex gap-2 flex-col md:flex-row">
-            <CardProfessionals
-              title="Psychiatrist"
-              description="Medication support"
-            />
-            <CardProfessionals
-              title="Psychologist"
-              description="Safe space to feel understood"
-            />
+            <Suspense>
+              <CardProfessionals
+                title="Psychiatrist"
+                description="Medication support"
+                href="/psychiatrist"
+              />
+              <CardProfessionals
+                title="Psychologist"
+                description="Safe space to feel understood"
+                href="/psychologist"
+              />
+            </Suspense>
           </div>
           <div className="mt-6 mb-4">
             <p className="text-[#0f766e] uppercase text-xs font-semibold">
