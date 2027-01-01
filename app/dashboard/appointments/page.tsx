@@ -1,4 +1,7 @@
 import CardAppointmentsDatacard from "@/components/custom/card-appointments-datacard";
+import CardAppointmentsProfessionals from "@/components/custom/card-appointments-professionals";
+import { professionalType } from "@/components/custom/card-professionals-profile";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -17,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowRight, Calendar, Check, Clock } from "lucide-react";
+import { ArrowRight, Calendar, Check, Clock, MapPin } from "lucide-react";
 
 export default function Page() {
   return (
@@ -46,7 +49,7 @@ export default function Page() {
           Icon={Clock}
         />
       </div>
-      <div className="flex flex-col">
+      <div className="flex flex-col mb-4">
         <div className="flex flex-row justify-between">
           <div className="flex flex-col gap-1">
             <p className="font-bold">Your visits</p>
@@ -69,6 +72,30 @@ export default function Page() {
             </Select>
           </div>
         </div>
+      </div>
+      <div className="flex flex-col gap-4">
+        <CardAppointmentsProfessionals
+          avatarInitial="S"
+          expertiseList={["Depression", "Anxiety"]}
+          location="Central Jakarta"
+          professionalName="dr. Sarah Sp.KJ"
+          professionalType={professionalType.psychiatrist}
+          rating={4.9}
+          scoreGiver={120}
+          workExperience={12}
+          fee={200000}
+        />
+        <CardAppointmentsProfessionals
+          avatarInitial="S"
+          expertiseList={["Depression", "Anxiety"]}
+          location="Central Jakarta"
+          professionalName="dr. Sarah Sp.KJ"
+          professionalType={professionalType.psychiatrist}
+          rating={4.9}
+          scoreGiver={120}
+          workExperience={12}
+          fee={200000}
+        />
       </div>
     </main>
   );
